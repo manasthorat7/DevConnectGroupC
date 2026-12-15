@@ -55,7 +55,7 @@ public class Project {
 
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "project_members")
-    private List<Long> memberIds;
+    private List<Long> memberIds = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {

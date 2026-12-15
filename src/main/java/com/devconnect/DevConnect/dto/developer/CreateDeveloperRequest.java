@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.dto.developer;
 
 import jakarta.validation.constraints.*;
+import java.util.List;
 
 public class CreateDeveloperRequest {
 
@@ -27,6 +28,14 @@ public class CreateDeveloperRequest {
 
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
+
+    @Size(max = 255, message = "Phone number must not exceed 255 characters")
+    private String phoneNumber;
+
+    @Size(max = 100, message = "City must not exceed 100 characters")
+    private String city;
+
+    private List<String> skills;
 
     // Constructors
 
@@ -98,5 +107,29 @@ public class CreateDeveloperRequest {
 
     public void setLinkedInUrl(String linkedInUrl) {
         this.linkedInUrl = linkedInUrl;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public List<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<String> skills) {
+        this.skills = skills;
     }
 }
